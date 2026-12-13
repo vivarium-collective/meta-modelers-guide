@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="fig-02" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1417,6 +1421,8 @@ Run together on the process-bigraph engine&#39;s discrete-event scheduler, the t
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="fast-clock-outpaces-slow-clock" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The fast process updates the shared store far more often than the slow one -- two rates coordinated through a single store, the core of Fig orchestration panel (a).</div>
       
@@ -1469,6 +1475,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="fast-pool-is-a-sawtooth" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The shared fast pool rises on the fast clock and is drawn down each time the slow process converts it -- the combined trajectory reflecting both timescales in one series.</div>
       
@@ -1521,6 +1529,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="biomass-advances-monotonically-on-slow-clock" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Biomass is produced on the slow clock in a coarse staircase, never returns to the pool (non-decreasing), and ends strictly above where it started -- the slow-timescale product accumulating one way.</div>
       
@@ -1573,6 +1583,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mass-conserved-across-timescales" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Mass is conserved through the shared store across the two timescales -- at every tick the shared-store total (molecules + biomass) equals the cumulative fast injection (== elapsed time). Nothing is created or lost in crossing timescales; the slow process only moves mass within the pool.</div>
       
@@ -1625,6 +1637,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="fast-process-adds-each-tick" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational unit control (not the composite-level claim): the fast process&#39;s handler adds rate*interval to molecules on a single step, driven directly.</div>
       
@@ -1676,6 +1690,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="slow-conversion-conserves-what-it-moves" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational unit control (not the composite-level claim): the slow process&#39;s handler moves exactly what it converts -- +converted to biomass, -converted to molecules -- so its single-step delta nets to zero.</div>
       
@@ -1728,6 +1744,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-input-output-ledger-closes" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The explicit input-output ledger closes exactly on every step: cumulative_input = ΔmetabolitePool + Δbiomass + Δwaste. This is the honest replacement for the baseline&#39;s &#34;molecules + biomass == time&#34; — biomass is only the yield-fraction of throughput, and the waste sink (turnover + conversion loss) carries the balance, so pool+biomass is NOT the budget and NOT closed-system conservation.</div>
       
@@ -1768,6 +1786,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-euler-convergence" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Refining the whole scheme (both clocks scaled together) converges to a fine-step reference: the stiff metabolite pool&#39;s L1 trajectory error falls monotonically toward zero, ~O(Δt) (first-order explicit Euler). Numerical ACCURACY is thus a distinct, measurable axis from multirate scheduling.</div>
       
@@ -1807,6 +1827,8 @@ pass_if: {"kind": "numerical_convergence", "op": "monotone_decrease", "provenanc
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-multirate-is-not-accuracy" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Multirate scheduling (which clock fires when) is NOT the same as numerical accuracy. The pool error is controlled by the FAST clock (the stiff turnover): with a coarse fast clock (r·Δt=1.5) the pool overshoots in the transient; refining only the fast clock cuts the error even at a fixed coarse slow clock. A coarse schedule can still be accurate if the stiff process is resolved on its own clock — the point of multirate.</div>
       
@@ -1847,6 +1869,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig02-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-schedule-order-invariant" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Both processes read the shared pool at the tick boundary and return summed deltas, so coincident fast/slow updates are SYNCHRONOUS: swapping their order in the schedule leaves the trajectory identical to machine precision. A well-posed scheduler, not an order-sensitive artefact.</div>
       
@@ -1866,6 +1890,28 @@ cites:   ["beer2024deriving"]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2260,7 +2306,7 @@ cites:   ["beer2024deriving"]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="cell-cell-coupling" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1736,6 +1740,8 @@ Scope and caveats: this is a single two-cell colony compared head-to-head across
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="competition-excludes-the-slower-cell" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Under the competition regime (glucose_vmax 10.0 vs 4.0, one shared glucose field), the faster competitor ends with materially more biomass and CPM lattice volume than the slower one — spatial resource preemption between the two cells (not population-level competitive exclusion, which would need dividing populations).</div>
       
@@ -1788,6 +1794,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="competition-volume-tracks-biomass" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The faster competitor&#39;s CPM lattice volume ends larger than the slower competitor&#39;s, confirming the biomass asymmetry carries through to structural (pixel-level) dominance, not just the internal FBA state.</div>
       
@@ -1840,6 +1848,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="competition-loser-displaced-not-excluded" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Boundary on the competition claim: the LOSER is out-competed spatially but stays FAR above the viable-biomass floor (its 1.25 seed biomass) -- so it is displaced, not driven below any viability bound. This is resource preemption between two single, never-dividing cells reaching a finite-size saturation endpoint, not death of the loser and not population-level competitive exclusion (which would need dividing populations): this study couples state (a shared field) but no viability constraint (§Cell–cell coupling -- what is coupled is not only state but constraint; here, only state).</div>
       
@@ -1892,6 +1902,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-crossfeed</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="crossfeeding-consumer-blind-to-glucose" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Under the cross-feeding regime, the consumer cell&#39;s own local glucose concentration is effectively zero -- it is seeded outside the localized glucose depot and genuinely cannot touch glucose.</div>
       
@@ -1931,6 +1943,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "by constructi
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-crossfeed</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="crossfeeding-consumer-grows-on-acetate-alone" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Despite never touching glucose, the consumer&#39;s biomass grows over the run -- it is living entirely on the secretor&#39;s diffused acetate byproduct.</div>
       
@@ -1971,6 +1985,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-crossfeed</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="crossfeeding-acetate-plume-reaches-consumer" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Positive structural verification (not a negative control): the cross-feeding coupling is real, not two isolated cells -- the secretor&#39;s acetate byproduct measurably reaches the consumer&#39;s own footprint (local_acetate &gt; 0). Something DOES happen; this confirms the plume arrives, so it is a positive check, not an expected-fail.</div>
       
@@ -2011,6 +2027,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="two-writer-additivity-conserves-mass" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational structural verification (not a negative control, and not this study&#39;s scientific claim): the additive two-writer assumption CpmColonyField&#39;s N-cell field-write depends on -- disjoint per-cell footprint deltas summed into one shared field conserve mass -- holds structurally, independent of any dFBA mechanism. It confirms a property HOLDS (mass is conserved to the expected value), so it is a positive/structural check.</div>
       
@@ -2062,6 +2080,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-crossfeed-knockout</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="crossfeeding-secretor-knockout-consumer-fails-to-grow" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Genuine negative control (secretor-knockout necessity): with the acetate secretor removed from the cross-feed composite so NO acetate is produced anywhere, the otherwise- identical consumer (now the only cell, id 1) FAILS to grow -- its biomass stays at the 1.25 seed and its local acetate stays 0.0. Closes the handoff-necessity argument: the consumer&#39;s growth in the cross-feed regime is caused by the secretor&#39;s acetate, not by anything intrinsic to the consumer or the field.</div>
       
@@ -2102,6 +2122,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-crossfeed-realistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="crossfeed-handoff-requires-accelerated-transport" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">M7a realistic-diffusivity control (peer review) — re-run the cross-feed at the PHYSICAL 2:1 acetate/glucose diffusivity (0.8 vs 0.4) instead of the 37.5x legibility ratio. The handoff FAILS to complete within a legible horizon — the consumer&#39;s own footprint acetate stays low and its biomass never meaningfully climbs off its 1.25 seed, versus local_acetate 1.60 / biomass 3.79 at 37.5x. Re-levels the finding — the flagship cross-feed&#39;s accelerated acetate transport is load-bearing for the legible handoff at this 6-cell-gap / 20-tick geometry, not cosmetic; at physical diffusivity the plume is too slow and steeply-graded to feed the consumer before it is competitively displaced.</div>
       
@@ -2142,6 +2164,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete-div</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="dividing-competition-fast-lineage-dominates" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">M7b dividing-population competition (peer review) — lift the competition regime from two static cells to two DIVIDING founder lineages (fast vmax 10 vs slow vmax 4) racing for one boundary-supplied glucose pool, with a maintenance cost and a viability floor that removes a cell whose biomass falls below 1.25. The robust outcome is population-level competitive DOMINANCE — the fast lineage holds many-fold the slow lineage&#39;s biomass and outnumbers it. Full competitive EXCLUSION (slow lineage driven to zero) occurs at the deterministic headline seed (by t~56) and in 2/5 seeds of a robustness sweep, but is NOT the robust outcome — elsewhere the suppressed slow lineage persists in spatial refugia near the supplied boundary. So the EARNED term for this study is competitive DOMINANCE / suppression, not deterministic competitive exclusion.</div>
       
@@ -2182,6 +2206,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete-div-slowmono</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="dividing-competition-slow-lineage-viable-in-monoculture" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">M7b competition necessity control (peer review) — the slow lineage ALONE under the byte-identical boundary supply, maintenance and viability floor survives and grows. This earns the competition attribution — because the slow lineage thrives in monoculture but is suppressed to a few cells (and, at the headline seed, excluded) when the fast lineage shares its glucose, its collapse in cellcell-compete-div is caused by COMPETITION (resource preemption below its break-even, Tilman R*), not by intrinsic non-viability at this maintenance/floor. Rules out the confound that the viability floor alone kills the slow lineage regardless of a competitor.</div>
       
@@ -2222,6 +2248,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete-mm</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="colony-interface-observables-substitutable" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Interface surrogate calibration at the CELL-CELL (colony) level: a tuned MM colony is fit to reproduce the dFBA colony&#39;s observables behind the same colony interface `CpmColonyField`, its per-cell metabolism swapped dFBA -&gt; lumped Michaelis-Menten (`cellcell-compete-mm`, `mechanism: mm`) behind byte-identical ports. The two colonies&#39; interface-level observables (per-cell + total biomass, the competition ratio, total CPM lattice volume, the acetate plume, net glucose depletion) agree within a stated tolerance -- the mm_* params were tuned to preserve the interaction variables, so this is surrogate calibration (&#34;a tuned surrogate matches the coarse-grained relation&#34;), not identical internals and not yet mechanism-independence. This 20-tick match is measured at ~97.5%+ lattice saturation (a finite-lattice ceiling both mechanisms hit) -- the pre-saturation gate `colony-substitutable- pre-saturation` below separates the real agreement from the ceiling artifact.</div>
       
@@ -2261,6 +2289,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "over 20 ticks
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete-mm</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="colony-substitutable-pre-saturation" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">PRE-SATURATION test of the colony surrogate (peer-review M2) -- the real conversion
 of the saturated 20-tick match into a genuine, artifact-free comparison. The 20-tick agreement is
@@ -2311,6 +2341,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cellcell-compete-mm</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mm-colony-runs-without-cobra" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The surrogate-model payoff: the MM colony realizes the same colony&lt;-&gt;field interface (both cells grow off their 1.25 seed, the field&#39;s glucose is drawn down, an acetate plume is secreted) with cobra BLOCKED -- a mechanism that runs where the dFBA original could not.</div>
       
@@ -2329,6 +2361,28 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "with cobra im
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2765,7 +2819,7 @@ A pre-saturation test (peer-review M2) re-levels this finding honestly. The 20-t
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

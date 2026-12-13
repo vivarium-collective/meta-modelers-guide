@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="fig-01" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1423,6 +1427,8 @@ h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="process-reads-and-writes-through-typed-ports" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The `StoreTransfer` process, driven directly, reads its `source` input port and writes both `source` and `sink` output ports with an equal-and-opposite conservative transfer -- the interface (ports/wiring W) of Table box:compositional in action, at one tick.</div>
       
@@ -1475,6 +1481,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="source-drains-and-sink-fills-over-the-run" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Over the composite run the wired stores genuinely evolve -- source store_a strictly decreases and sink store_b strictly increases, tick by tick -- demonstrating that the process bigraph is executable, not a static diagram.</div>
       
@@ -1527,6 +1535,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="trajectory-is-the-exact-geometric-decay" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Because the transfer is fixed-rate deterministic, the run reproduces the exact geometric decay store_a[n] == 0.85^n and store_b[n] == 1 - 0.85^n -- the real trajectory pinned exactly, not just its direction.</div>
       
@@ -1578,6 +1588,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="sink-overtakes-source-at-the-crossover-tick" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The sink overtakes the source at a specific, deterministic tick -- store_b first exceeds store_a at tick 5, the drain/fill crossover.</div>
       
@@ -1629,6 +1641,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="total-is-conserved" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The transfer conserves the total -- store_a + store_b stays fixed at the seeded total (1.0) to round-off at every tick, because the sink write equals the source drain by construction.</div>
       
@@ -1681,6 +1695,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-transport-conserves-total" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">With no external source/sink, the reversible transport only MOVES quantity: A+B+C is conserved to round-off on every step, in BOTH the chain and the hub topology. Conservation is a property of the equal-and-opposite port writes, demonstrated across a nested three-compartment place graph.</div>
       
@@ -1721,6 +1737,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-rewiring-redirects-flux" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The SAME CompartmentTransport class with IDENTICAL configs gives DIFFERENT dynamics purely from REWIRING — no change to the process implementation. The chain A↔B↔C drives quantity out to the deep compartment C (C ≫ B; equilibrium 1:4:16); the hub A↔B,A↔C splits it evenly (B ≈ C; 1:4:4). This is the paper&#39;s composition point made measurable: topology lives in the wiring and controls the outcome.</div>
       
@@ -1761,6 +1779,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-mechanistic-star</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-reversible-reaches-equilibrium" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The transport is REVERSIBLE: each edge relaxes toward its detailed-balance equilibrium sink/source = k_forward/k_reverse = 4, rather than the baseline&#39;s one-way drain to zero. In the hub both leaves equilibrate at 4:1 against the centre.</div>
       
@@ -1801,6 +1821,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-typed-ports-reject-incompatible" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Negative type-compatibility control: the transport ports are typed `concentration`, so a numeric store is accepted but a structural string is REJECTED by the schema — and forcing the incompatible wiring breaks the run. Types are load-bearing, not decorative.</div>
       
@@ -1841,6 +1863,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig01-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-irreversible-limit-recovers-geometric-decay" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Solver verification (NOT a discovery): in the k_reverse→0 limit the reversible transport reduces to the baseline&#39;s first-order decay, so a single edge at k_forward=0.15 reproduces store_a[n] ≈ 0.85^n. This re-casts the baseline&#39;s exact 0.85^n pin as equation-specific numerical verification.</div>
       
@@ -1859,6 +1883,28 @@ pass_if: {"kind": "numerical_convergence", "op": "converges", "provenance": "NUM
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2243,7 +2289,7 @@ pass_if: {"kind": "numerical_convergence", "op": "converges", "provenance": "NUM
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="autopoiesis" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1447,6 +1451,8 @@ These four boundaries describe the v1 SPECIFICATION-level realization. The mecha
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="closed-loop-persists" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The autopoietic closed loop -- production gated on the membrane still enclosing an interior, self-limited by area -- self-maintains within the metastable plateau window: persists == 1.0, with membrane_mass held above its floor (the mass-held gate, so a degenerate near-zero-mass ring cannot pass as persisting).</div>
       
@@ -1499,6 +1505,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="closed-loop-encloses-interior" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The closed loop keeps a genuinely bounded interior throughout the window: the enclosed interior area plateaus well above zero (homeostasis at ~149 px, throttled down from the ~465 px seed by closure, not a filled solid blob and not runaway growth).</div>
       
@@ -1550,6 +1558,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "enclosed_area
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="closed-loop-never-collapses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Diagnostic that the closed loop never loses closure within the window: collapse_tick stays at its sentinel -1.0 (never collapsed), distinguishing genuine self-maintenance from a run that merely had not yet reached its breakdown.</div>
       
@@ -1601,6 +1611,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-vesicle-control</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="vesicle-control-collapses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Single-variable knockout: identical seed and wiring, production knocked out via k_prod=0. Without the internal maintenance loop the membrane is a mere vesicle -- it decays and diffuses and its topological closure is lost, so persists flips to 0.0. This is what shows that, within the authored closure construction, the closed loop&#39;s persistence tracks the production loop, not the seed or diffusion.</div>
       
@@ -1641,6 +1653,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-vesicle-control</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="vesicle-control-loses-enclosure" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The mechanism of the control&#39;s collapse, made explicit: the vesicle&#39;s enclosed interior area falls to exactly 0 (topological closure gone -- a gap opens and the interior leaks to the grid border) by step ~96, well before the run window ends.</div>
       
@@ -1680,6 +1694,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="puncture-is-fatal" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Viability bound (beer2024deriving), the second independent proof of closure. From the closed-loop steady state, zero a 60-degree wedge of the membrane so nothing is enclosed. Production stays at the canonical k_prod -- it is still &#34;on&#34; -- but gated on closure it cannot fire with nothing enclosed, so the ring cannot rebuild the boundary from nothing and relaxes toward phi=0. Crossing the viability bound is irreversible: enclosed_area stays 0 for 1500 further steps.</div>
       
@@ -1720,6 +1736,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-emergent-closure-sustains" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">MECHANISM-LEVEL (v2, M4 answer). The local-precursor closed loop -- production k_prod*phi*p*(1-phi/phi_max), NO global closure observer in the update -- sustains a genuinely enclosed interior well inside its metastable window, and the interior precursor GENUINELY POOLS (the local confinement that IS the emergent closure mechanism actually operating).</div>
       
@@ -1760,6 +1778,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-update-has-no-global-observer" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The emergence guarantee, asserted structurally -- the v2 update (rd_step_v2 and its only helper _variable_diffusion) REFERENCES no global closure operator (binary_fill_holes / enclosed_area). binary_fill_holes survives in v2 ONLY as a passive enclosed_area readout of the emitted state; it never feeds back into phi or p. This is what makes v2&#39;s closure-dependence emergent rather than authored.</div>
       
@@ -1799,6 +1819,8 @@ pass_if: {"kind": "regression_pin", "op": "==", "provenance": "asserted on the b
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-precursor-knockout-collapses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">v2 single-variable MECHANISTIC knockout (no v1 analogue): s_p=0 -- the membrane produces NO local precursor. With nothing to sustain production the ring dissipates fast (persists flips to 0.0), showing v2 persistence tracks the local precursor loop, not the seed or diffusion. k_prod=0 collapses identically.</div>
       
@@ -1839,6 +1861,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-puncture-starves-locally" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The v2 puncture is a genuine LOCAL PREDICTION, not a restatement of a global gate. From the steady closed loop, zero a 60-degree membrane wedge -- interior precursor bleeds out through the gap and production STARVES LOCALLY at the wedge, which is not rebuilt (punctured-wedge membrane mass stays far below the intact ring&#39;s at the same step) and never self-heals.</div>
       
@@ -1879,6 +1903,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2-open</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-open-drive-does-not-sustain" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">OPEN-SYSTEM LEVEL (v2-open, ProtocellV2Open -- the remaining EMERGE step, built and measured). The honest measured verdict on whether an external drive makes emergent closure sustain INDEFINITELY -- it does NOT. A local open dissipative throughflow (uniform precursor feed f_in plus washout k_wash to an external reservoir, no global observer in the update) DESTABILISES the metastable v2 ring rather than converting it into a steady state -- the driven loop loses closure at ~step 591, ~4x FASTER than the undriven ~2451, via runaway autocatalytic filling (membrane mass runs away far above the seed, enclosed_area -&gt; 0), so persists flips to 0.0 within the run window.</div>
       
@@ -1919,6 +1945,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2-open</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-open-drive-off-recovers-v2" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Diagnostic that the destabilisation is caused by the DRIVE, not by the ProtocellV2Open code path -- overriding the drive off (f_in=0, k_wash=0) on the same open composite recovers v2&#39;s persistence exactly (persists == 1.0 at 1000 steps, collapse_tick == -1.0), and the open update reduces bit-for-bit to rd_step_v2 when the drive is off.</div>
       
@@ -1958,6 +1986,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>protocell-autopoietic-v2-open</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="v2-open-controls-still-load-bearing" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The drive must NOT rescue closure -- both v2 controls stay load-bearing under drive. The precursor knockout s_p=0 still loses closure fast (~step 188; the external feed sustains a little diffuse membrane mass but never re-closes the ring), and a 60-degree puncture of the driven ring is NOT healed -- enclosed_area stays 0 even as membrane mass runs away. So closure remains genuinely load-bearing under drive, not overridden by it.</div>
       
@@ -1977,6 +2007,28 @@ cites:   ["beer2024deriving"]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2464,7 +2516,7 @@ cites:   ["beer2024deriving"]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="development-and-evolution" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1349,6 +1353,8 @@ What is demonstrated, and what is not. FIRST, this is a strict UPGRADE over the 
         
         <span class="muted" style="font-size:0.78em">requires: <code>development-evolution-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="development-heterogeneity-emerges" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">DEVELOPMENT -- the colony develops emergent core-vs-rim physiological heterogeneity. `rim_core_ratio` starts near its 1.0 floor (few cells, no readable gradient) and ends clearly above 1.0 -- the colony&#39;s core is measurably more glucose-depleted than its rim by the end of a 45-tick run (the collective interface of the paper&#39;s §Development and evolution section, Fig 10c-d). Emergent from shared-field competition, not imposed. Now an ENSEMBLE BAND across N=30 seeds (mean 1.283, sd 0.159, range [1.062, 1.815]), not the single flagship reading.</div>
       
@@ -1401,6 +1407,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>development-evolution-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="selection-shifts-mean-trait-up" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">EVOLUTION -- under selection (trait feeds dFBA uptake, mutation ON), the population mean `vmax` shifts UP relative to the no-selection (neutral drift) control -- selection through differential division on the shared depleting field. RE-GATED on the ENSEMBLE (N=30 seeds), no longer the flagship seed 3: a Mann-Whitney U rank test on the per-seed deltas (selection-ON vs no-selection) is significant (U=685, p=5.3e-4, rank-biserial r=+0.52, CLES 0.76), and the drift-null check (Wilcoxon of the selection-ON deltas above the no-selection median) rejects neutral drift (p=1.2e-5). Selection-ON deltas mean +0.233 (sd 0.296, up 22/30); no-selection -0.026 (sd 0.200, up 13/30).</div>
       
@@ -1453,6 +1461,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="trait-inheritance-within-3-sigma" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The evolution crux is wired correctly: across division events, |vmax[daughter] - vmax[parent]| is ~N(0,sigma)-distributed -- the same creation-order parent&lt;-&gt;daughter pairing study 8 uses for biomass/lineage propagates the trait, not scrambles it. A wrong pairing would smear diffs across the whole trait range (~1.5+), not cluster them within a few sigma (verified in the Task 1 spike: 69 division events, 99% within 3 sigma, mean |diff| ~0.85 sigma).</div>
       
@@ -1504,6 +1514,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "wiring-correc
         
         <span class="muted" style="font-size:0.78em">requires: <code>development-evolution-no-mutation</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="no-mutation-control-static" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The no-mutation control, half of the dual control: with `mutate: false` (a BOOLEAN flag, not a `mut_sigma: 0.0` float override -- which bigraph_schema silently drops), the trait cannot vary across divisions, so the population mean stays EXACTLY the founder value 1.500 with zero variance in every seed (0/5 shift). No raw material for selection to act on -- proving the selection-ON shift needs heritable variation.</div>
       
@@ -1544,6 +1556,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>development-evolution-no-selection</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="no-selection-control-mutates-undirected" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The no-selection control, the other half of the dual control -- with `selection: false` the trait still mutates (`var_vmax &gt; 0`, raw variance builds) but every cell&#39;s dFBA uses the FIXED founder vmax0 regardless of its own trait, so the trait confers no fitness -- the mean drifts UNDIRECTED and centered near zero (N=30: mean delta -0.026, sd 0.200, up 13/30, median -0.021), well below the selection-ON +0.233 (up 22/30). This IS the neutral-drift envelope the selection-ON shift is rank-tested against, isolating SELECTION, not mutation alone.</div>
       
@@ -1563,6 +1577,28 @@ cites:   ["beer2024deriving"]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2038,7 +2074,7 @@ cites:   ["beer2024deriving"]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

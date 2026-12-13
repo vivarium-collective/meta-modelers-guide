@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="molecular-interfaces" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1401,6 +1405,8 @@ Scope -- the four-modality finding. This study spatializes ONE of the molecular 
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-turing-pattern</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="pattern-forms" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The chemical channel patterns: the canonical differential-diffusion regime (Du=0.16, Dv=0.08) destabilizes the near-uniform seed into an emergent finite-amplitude Gray-Scott spot pattern (not linear-instability Turing sensu stricto) -- v_var rises above the pattern floor and the gated patterned flag reads 1.0.</div>
       
@@ -1453,6 +1459,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-turing-pattern</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="pattern-has-multiple-domains" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The pattern is genuine spatial structure, not a single blob: the field resolves into more than one connected v-concentration domain (~12 spots at the canonical regime), the Gray-Scott spot signature.</div>
       
@@ -1505,6 +1513,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-equal-diffusion-control</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="equal-diffusion-control-uniform" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Single-variable causal control: identical chemistry and seed, but equal diffusion (Du = Dv = 0.12) -- the differential-diffusion asymmetry removed. The diffusion-driven instability never triggers, so the field stays uniform (patterned == 0.0). This is what shows the pattern is CAUSED by the diffusion asymmetry, not the chemistry alone -- a regime-specific conclusion for this Gray-Scott system.</div>
       
@@ -1545,6 +1555,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-thermal-graded</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="thermal-channel-still-patterns" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The temperature parameter GRADES rather than destroys: with a static uniform temperature field (Ea=0.15, Tref=1.0, T=1.2) acting as an Arrhenius rate multiplier on the reaction (no heat transport, no reaction-&gt;heat feedback), the field is still comfortably patterned (patterned == 1.0, v_var above the floor) -- a temperature parameter modulating the chemical channel, not a chemistry collapse.</div>
       
@@ -1584,6 +1596,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-thermal-graded</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="thermal-channel-coarsens" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The mechanism of the thermal grading, made explicit: the raised static temperature field coarsens the pattern to markedly fewer, larger domains than the no-temperature flagship at the same step count (~12 -&gt; ~2), the direct signature of the temperature parameter acting on the chemical channel.</div>
       
@@ -1623,6 +1637,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "thermal n_dom
         
         <span class="muted" style="font-size:0.78em">requires: <code>molecular-turing-pattern</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="pattern-is-multiseed-robust" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The Gray-Scott pattern forms across seeds 1-5, not just the seed=1 draw baked into the composite. Because the physics is deterministic (no RNG), the seed is re-drawn into the INITIAL near-uniform field; v_var stays above the floor for every seed and is reported as a range, with n_domains reported as a range too (seed-sensitive by nucleation-patch placement).</div>
       
@@ -1641,6 +1657,28 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "v_var in [0.0
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2078,7 +2116,7 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "v_var in [0.0
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

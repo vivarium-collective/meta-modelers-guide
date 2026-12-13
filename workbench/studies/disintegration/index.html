@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="disintegration" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1467,6 +1471,8 @@ BrownianMovement.</span>
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="cell-holds-coherent-before-crossing" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Before the acetate crosses viability_threshold, the CPM cell stays coherent (substantial area, released flag unset, no debris) -- the hold phase of the §Disintegration level shift (Fig 5).</div>
       
@@ -1519,6 +1525,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="stressor-crosses-viability-bound" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The footprint-local acetate mean crosses viability_threshold and the released flag latches, at a specific, deterministic tick -- the level-shift trigger itself.</div>
       
@@ -1570,6 +1578,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="domain-resorbs-to-zero" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Once released, the cell&#39;s target volume ramps toward zero and its CPM lattice footprint resorbs to full dissolution well within the run -- the domain genuinely disappearing, not merely shrinking.</div>
       
@@ -1622,6 +1632,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="shed-material-becomes-debris-particles" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell&#39;s vacated footprint pixels appear as debris particles in the shared map[particle] store as it resorbs, and the CPM-&gt;particle conversion conserves mass -- the CPM-&gt;particle ledger closes. The shed count (63) exceeds the cell area at the release instant (56 px) not because mass is manufactured but because the footprint DRIFTS and reshapes under Metropolis dynamics while it resorbs, traversing 69 distinct lattice pixels over its released lifetime rather than the 56 held at one instant; each distinct pixel sheds at most one particle (an earlier logic double-shed 6 re-vacated pixels -- 68 particles over 62 distinct pixels -- now fixed with an already-shed-pixel guard). Shed material, not deleted-then-recreated mass.</div>
       
@@ -1674,6 +1686,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="cpm-particle-mass-ledger-closes" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The CPM-&gt;particle conversion conserves mass -- every shed debris particle is a distinct vacated lattice pixel, so the shed count equals the distinct-vacated-pixel count and never exceeds the total unique vacated pixels. Answers peer-review issue M5 (the apparent 68-vs-56 double-count).</div>
       
@@ -1726,6 +1740,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>disintegration-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="debris-cloud-keeps-scattering" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The debris cloud&#39;s RMS spread strictly increases after dissolution completes -- genuine scattering under BrownianMovement, not particles piling up or stalling.</div>
       
@@ -1778,6 +1794,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="particle-bridge-emits-then-scatters" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational control (not this study&#39;s scientific claim): the CPM-to-particle bridge this study depends on -- a process emitting particles via the map `_add` sentinel, moved by a separate stock BrownianMovement process -- works correctly, independent of any disintegration mechanism.</div>
       
@@ -1808,6 +1826,28 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2276,7 +2316,7 @@ BrownianMovement. <span class="muted small">(confirms)</span></span>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

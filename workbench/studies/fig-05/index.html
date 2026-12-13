@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="fig-05" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1535,6 +1539,8 @@ Observed over a deterministic 26-step run (27 emitted frames): viability decline
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="coarse-grain-while-viable" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">While viability &gt;= threshold, the active grain is &#34;coarse&#34; -- the coarse cellular process realizes the interface throughout the viable phase (the pre-crossing hold of Fig 5b).</div>
       
@@ -1587,6 +1593,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="flips-to-fine-and-stays" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Once viability drops below threshold the active grain flips to &#34;fine&#34; and stays fine for the rest of the run -- exactly one grain switch, coarse-&gt;fine, never reverting. The compositional rewrite of Fig 5b (coarse description replaced by the finer one).</div>
       
@@ -1639,6 +1647,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="switch-at-threshold-crossing" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The grain switch tracks the viability-threshold crossing -- the flip happens within one tick of the tick where viability first drops below threshold (the scheduling handover lag).</div>
       
@@ -1691,6 +1701,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="gate-hands-control-to-the-active-grain" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The control string genuinely gates the two grains -- when coarse is selected only the coarse process acts (grows biomass) and the fine process is inert; when fine is selected only the fine process acts (decays biomass) and the coarse process is inert; the two act in OPPOSITE directions on the shared biomass output. Unit-level test on the process objects, independent of the full run.</div>
       
@@ -1743,6 +1755,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="biomass-turns-over-at-the-switch" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The shared biomass output turns over at the grain switch -- growing monotonically while the coarse grain is active, peaking at the flip, then decaying monotonically once the fine grain takes over. The on-screen signature of the level shift.</div>
       
@@ -1795,6 +1809,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="energy-mirrors-biomass" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Energy is the second shared output the gate hands over -- the coarse grain builds it while viable, the fine grain drains it once dying, so it grows-then-decays with the same turn-over as biomass, confirming the gate acts on the whole interface, not just biomass.</div>
       
@@ -1847,6 +1863,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="viability-declines-monotonically" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The StressRamp is the clean driver -- viability only ever falls and is driven below the threshold, all the way to its clamped 0 floor, so the crossing (and thus the grain swap) is guaranteed rather than incidental.</div>
       
@@ -1899,6 +1917,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-grain-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="trajectory-is-deterministic" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">No process in the composite draws randomness, so two independent builds emit an identical viability/grain/biomass trajectory -- the pins in this study are exact, not representative.</div>
       
@@ -1950,6 +1970,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-one-active-grain" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Exactly one grain is active per step — the grain indicator only ever takes the values 0 (coarse) or 1 (fine), never both or neither. The structural invariant of a grain switch.</div>
       
@@ -1990,6 +2012,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-biology-separate-from-grain" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The biological forcing (stress) is identical across all three modes — the grain is an algorithmic choice layered on the SAME physiology, not a different biology — and before the adaptive switch the coarse and adaptive damage trajectories coincide (the coarse approximation is valid there). Directly answers the review&#39;s ask to show the biological damage state independently of the grain change.</div>
       
@@ -2030,6 +2054,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-conserving-handover-no-jump" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The coarse→fine map conserves the mapped state: prolongation is identity on the shared damage pools, so neither biomass nor total damage jumps at the switch (the step at the switch is within the normal per-tick change) and handover_error = 0. The baseline&#39;s bare grain flip has no such guarantee.</div>
       
@@ -2070,6 +2096,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-inadequacy-triggers-refinement" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Refinement fires when the computable inadequacy estimator crosses tolerance — raising the tolerance DELAYS the switch and lowering it ADVANCES it, which a wall-clock trigger could not do. The refinement is a quantified, state-dependent decision, not a scripted time.</div>
       
@@ -2110,6 +2138,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-refinement-predicts-phenotype-coarse-misses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The fine grain resolves an autocatalytic aggregation runaway that collapses viability — a phenotype the always-coarse model structurally cannot produce (it never forms aggregates). Fine and adaptive reach ~zero viability with substantial aggregate; always-coarse stays viable with no aggregate. And the adaptive run tracks the always-fine reference far better than always-coarse does.</div>
       
@@ -2150,6 +2180,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig05-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-deterministic-rerun-is-reproducibility" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Honesty guard: two identical runs are byte-identical. This is REPRODUCIBILITY, not mechanistic support — the mechanistic evidence comes from the ablations above (phenotype coarse misses, inadequacy-triggered refinement, conserving handover), not from a deterministic rerun matching itself.</div>
       
@@ -2168,6 +2200,28 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "REGRESSION_PI
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2586,7 +2640,7 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "REGRESSION_PI
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

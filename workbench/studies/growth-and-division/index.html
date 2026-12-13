@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="growth-and-division" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1419,6 +1423,8 @@ Does this hold spatially -- a single CPM cell whose metabolism (dFBA solved at i
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="population-steps-up-by-division" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Over a 36-tick run sampled every 3 ticks, the CPM cell population steps up as cells&#39; metabolism-driven volume growth repeatedly crosses vol_threshold and native divide_cells splits them -- reaching at least 3 full generations from a single seed cell.</div>
       
@@ -1471,6 +1477,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="population-never-shrinks" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The n_cells trajectory is monotonic non-decreasing across the run -- division only adds cells; no cell is ever lost to a phantom or a scripted removal.</div>
       
@@ -1523,6 +1531,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="daughters-resume-growth-without-runaway" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Starting from a single seed cell, the population grows via division over 30 ticks, and daughters resume growth after being split -- no runaway single cell absorbing the lattice, no zero-volume phantom daughters.</div>
       
@@ -1575,6 +1585,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="per-cell-volume-stays-bounded" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Per-cell CPM volume sawtooths in a bounded band throughout the run -- each cell grows toward vol_threshold, is halved by division back near reset_target, and immediately resumes growing -- rather than either exploding or collapsing to zero.</div>
       
@@ -1626,6 +1638,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "the 200-px ce
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="native-division-conserves-mass" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational control (not this study&#39;s scientific claim): the native CPM divide_cells operation this study&#39;s division depends on splits a grown cell into two mass-conserved daughters and is a correct no-op below threshold -- independent of the growth-division composite&#39;s own metabolism mechanism.</div>
       
@@ -1677,6 +1691,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c=", "provenance": "foundational
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="division-desynchronizes-from-lockstep" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Per §Growth and division: daughters &#34;remain coupled through shared environmental state, so their interfaces are not independent ... enabling both coordination and divergence.&#34; Sibling cells sharing one glucose field grow at different local rates as the colony crowds -- a fed-rim cell out-competes one boxed into a depleting interior -- so their division timing diverges: the n_cells staircase departs from clean powers of two rather than staying in lockstep, and cells at several different generations coexist in the colony simultaneously. This is the first emergent multicellular heterogeneity in the investigation, not a nuisance the staircase survives.</div>
       
@@ -1729,6 +1745,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>growth-division-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="lineage-compounds-into-a-tree" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The population count is a genealogy, not a tally -- every live cell&#39;s generation and parent id are tracked from the engine&#39;s own divide_cells return value (never scripted), and max_generation compounds several generations deep over the run, per §Growth and division&#39;s Fig 10a,b &#34;daughter systems ... inherit&#34; language.</div>
       
@@ -1760,6 +1778,28 @@ cites:   ["beer2024deriving"]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2162,7 +2202,7 @@ cites:   ["beer2024deriving"]</pre>
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

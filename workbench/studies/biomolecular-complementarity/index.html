@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="biomolecular-complementarity" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1313,6 +1317,8 @@ Honesty point. The condensate study demonstrates a boundary forming -- phase sep
         
         <span class="muted" style="font-size:0.78em">requires: <code>cell-sorting-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="sorting-heterotypic-interface-collapses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Under differential adhesion (homotypic J=2, heterotypic J=11, medium J=8, T=10), the mixed checkerboard demixes: the heterotypic-interface fraction collapses from a clearly-mixed start toward a sorted low value.</div>
       
@@ -1365,6 +1371,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cell-sorting-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="sorting-clump-stays-cohesive" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Cohesion guard: the demixing is real sorting, not dissolution. The total live-cell pixel count is retained (well within a 10% drift bound), so a dissolved clump is not misread as sorted.</div>
       
@@ -1417,6 +1425,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>cell-sorting-spatial</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="sorting-conserves-cell-count" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Regression check that sorting moves cells rather than creating or destroying them: the per-type cell counts stay exactly 32/32 throughout the run.</div>
       
@@ -1468,6 +1478,8 @@ pass_if: {"deterministic_pin": true, "kind": "regression_pin", "op": "==", "prov
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="sorting-neutral-J-does-not-sort" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Negative control isolating J-regime causality: under neutral contact energies (all J=8, so heterotypic contact is no more costly than homotypic) the same checkerboard at T=10 does NOT demix -- proving the sorting is driven by the differential-J regime, not by CPM Metropolis dynamics per se.</div>
       
@@ -1520,6 +1532,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>condensate-cahn-hilliard</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="condensate-phase-separates" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The near-critical Cahn-Hilliard composition field undergoes spinodal decomposition into two phases: the field variance rises from near-zero toward the coexistence variance as an interface forms.</div>
       
@@ -1560,6 +1574,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>condensate-cahn-hilliard</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="condensate-conserves-mass" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The phase separation redistributes composition, it does not create or destroy it: the field mean (total mass) is conserved across the whole run -- the mass-conservation property that distinguishes Cahn-Hilliard from a non-conservative Allen-Cahn interface.</div>
       
@@ -1600,6 +1616,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>condensate-cahn-hilliard</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="condensate-stays-bounded" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Numerical-stability guard: at the pinned dt=0.002 the stiff biharmonic scheme stays bounded in the physical two-phase range [-1, 1] and emits no NaN -- a larger dt would blow up instead.</div>
       
@@ -1618,6 +1636,28 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "phi bounded t
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2059,7 +2099,7 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "phi bounded t
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

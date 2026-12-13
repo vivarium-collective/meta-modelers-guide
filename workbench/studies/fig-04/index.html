@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="fig-04" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1470,6 +1474,8 @@ Over a 24-step run every leg of the control loop is visible in the emitted trace
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="higher-local-field-drives-larger-uptake" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">A higher local chemical field drives a larger `uptake` output, and because uptake is linear in the sensed field, exactly 4× the field gives 4× the uptake — the env→port drive made causal by driving the handler directly at two field levels.</div>
       
@@ -1522,6 +1528,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>none</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="zero-field-gives-no-drive" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Negative control for the causal claim: with a flat ZERO chemical field the cell&#39;s uptake, traction, chemotactic drift, and mass gain are ALL exactly zero — the interface ports are driven BY the environment, not free-running.</div>
       
@@ -1574,6 +1582,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mass-increases-monotonically-under-nutrient" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">With nutrient present throughout, the cell&#39;s mass increases monotonically over the run (net growth, never falling) — the sensed field → uptake → biomass leg of the loop.</div>
       
@@ -1626,6 +1636,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="uptake-tracks-the-local-sensed-field" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Per-step uptake rises and falls WITH the local sensed concentration over the actual run — the environment→port coupling, tick by tick, not just at endpoints.</div>
       
@@ -1678,6 +1690,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="net-drift-is-up-gradient" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell drifts UP the concentration gradient over the run (net location displacement positive, toward the higher-field side) — chemotaxis, the cell constructing its own trajectory by climbing the field it senses.</div>
       
@@ -1730,6 +1744,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-runnable</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="control-loop-closes-through-shared-store" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell&#39;s `uptake` output is written back into the SHARED `environment.uptake_flux` store (the same store other processes read), accumulates monotonically, and the mass↔uptake ledger closes exactly — the sense→act loop closing through a shared store, as the caption describes.</div>
       
@@ -1782,6 +1798,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-mass-ledger-closes" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">With Neumann edges the field mass ledger closes exactly: Σfield change = Σsource − Σdecay − Σuptake, and the cell&#39;s biomass change = yield·Σuptake. Nothing is created — the cell&#39;s growth is paid for out of the field. Pure diffusion (cell and source removed) conserves the field total to round-off.</div>
       
@@ -1822,6 +1840,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-cell-depletes-field-real-feedback" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell&#39;s uptake is a REAL sink on the shared field: the field under the cell is drawn below the no-uptake control (a depletion well that diffuses), and the cell leaves a measurable footprint on the environment. This is the bidirectional feedback the baseline lacked — its uptake never touched the field, so its &#34;uptake ∝ field&#34; was an identity, not evidence.</div>
       
@@ -1862,6 +1882,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-controls-isolate-each-arm" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Matched-null controls (set with an epsilon, not 0.0) cleanly isolate each arm of the loop: NO-UPTAKE preserves the field and keeps biomass constant (no sink, no growth); NO-MOTILITY holds the cell&#39;s position but it still eats locally (uptake without displacement); ZERO-GRADIENT (uniform field, source off) abolishes directed chemotactic drift. Each removes exactly one mechanism.</div>
       
@@ -1902,6 +1924,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-chemotaxis-climbs-the-gradient" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The full cell moves UP the local gradient toward the in-domain source (lattice position falls 16 → ~1) and the nutrient it senses rises as it climbs. The motion is genuinely gradient-following, not a scripted path — it vanishes on a uniform field.</div>
       
@@ -1942,6 +1966,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>fig04-mechanistic</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="mech-uptake-saturates" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Uptake follows saturating Michaelis–Menten kinetics v = Vmax·c/(Km+c) — bounded by Vmax at high concentration and ~linear at low concentration — not the baseline&#39;s unbounded proportional draw. Transport cannot exceed the carrier limit.</div>
       
@@ -1961,6 +1987,28 @@ cites:   ["beer2024deriving"]</pre>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -2362,7 +2410,7 @@ The paper&#39;s §Cell-environment coupling figure (Fig cell_environment) is exe
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>

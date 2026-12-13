@@ -22,6 +22,10 @@
 <header class="study-header">
   
   <div class="study-head-bar">
+    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="cell-environment-coupling" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
     
     <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
@@ -1892,6 +1896,8 @@ evidence, and the O2-axis collapse is the load-bearing limitation.</span>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="cell-metabolizes-and-grows" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell runs dynamic-FBA at its own footprint and grows: biomass rises above its
 initial value and CPM volume exceeds 40 px by step 20.</div>
@@ -1945,6 +1951,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="cpm-volume-grows" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The CPM cell&#39;s own target-volume-driven growth carries through to its actual lattice-pixel volume — the cell occupies more pixels by the end of the run.</div>
       
@@ -1996,6 +2004,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003e", "provenance": "pin set after
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="acetate-secreted-and-diffuses" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The cell secretes acetate into the shared field as a genuine byproduct of the O2-capped dFBA overflow mechanism, and it is present in the field (i.e. has diffused/spread) by the end of the run.</div>
       
@@ -2048,6 +2058,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="net-glucose-consumed" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Net field-wide glucose falls over the run — the cell is a genuine sink on the shared field, not merely redistributing it.</div>
       
@@ -2100,6 +2112,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field-o2uncapped</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="o2-cap-forces-acetate-overflow" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational mechanism control (not this study&#39;s scientific claim): the acetate the flagship secretes is CAUSED BY the O2 cap, not an artifact of the coupling. This runs a second composite (`single-cell-in-a-field-o2uncapped`) identical to the flagship except the oxygen bound is lifted (`oxygen_vmax` 2.5 -&gt; 1000, EX_o2_e effectively unbounded). With respiration no longer capacity-limited, unconstrained e_coli_core takes pure aerobic respiration as growth-optimal and EX_ac_e sits at 0 — so the cell secretes ~0 acetate (and grows faster: biomass ~2.35 vs the capped ~0.37), while the capped flagship secretes a real plume. This turns the study&#39;s overflow claim (&#34;the O2 cap is what forces the optimizer into mixed-acid overflow&#34;) from a code assertion into a demonstrated experiment. The flagship was built first and, unlike the later studies, had no such foundational control until this pass; this is it.</div>
       
@@ -2140,6 +2154,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="field-mass-balance-closes" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Foundational conservation control (not this study&#39;s scientific claim): the paper frames conservation laws (mass, energy balance) as interface constraints on any coupling. This runs the flagship composite through a closed per-species ledger — for glucose and acetate, initial_field_mass + Σ(every writer&#39;s own reported net exchange) == final_field_mass — where the writer&#39;s reported delta and what actually accumulates in the shared grid travel through two independent code paths (the process&#39;s per-tick arithmetic vs process-bigraph&#39;s additive `apply` for a `map[array]` port), so a clamp that manufactures mass, a double-write, or a schema `apply` that concatenates instead of sums surfaces as a nonzero residual. The ledger also shows the cell nets a glucose sink and an acetate source while DiffusionAdvection under Neumann BC nets ~0.</div>
       
@@ -2191,6 +2207,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "both glucose 
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field-mm</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="interface-substitutable-across-mechanisms" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Surrogate calibration of the paper&#39;s substitutability idea (the TUNED-condition
 baseline for the held-out test below) — a tuned Michaelis-Menten twin (cobra-free) is fit to
@@ -2237,6 +2255,8 @@ pass_if: {"kind": "regression_pin", "op": "\u003c", "provenance": "over 20 ticks
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field-mm</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="interface-substitutable-held-out" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">HELD-OUT test of the surrogate (peer-review M2) — the real conversion of surrogate
 calibration into a genuine held-out test. The 4 MM params stay FROZEN at their tuned values and
@@ -2286,6 +2306,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field-steadystate</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="steadystate-flux-equilibrium" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">M7d steady-state check (peer review) — the flagship is a pure transient with no source terms, so every flagship number is a transient reading, never a source/sink equilibrium. The `single-cell-in-a-field-steadystate` variant adds a first-order glucose source, a first-order acetate decay sink, and a logistic biomass carrying capacity, and is run ~120 ticks to a VERIFIED flux steady state — d(biomass)/dt and both field fluxes fall below tolerance while the cell keeps metabolizing at maintenance. This answers the limitation the flagship itself flags (the field has no continuous source or decay term).</div>
       
@@ -2326,6 +2348,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="cadence-convergence" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">M7d cadence rigor check (peer review) — the flagship&#39;s operator-split CPM&lt;-&gt;dFBA&lt;-&gt;diffusion loop runs at coupling cadence 1, and only the PDE substeps are CFL-guarded today. Halving then quartering the coupling cadence (sub-step interval 1 -&gt; 0.5 -&gt; 0.25) and measuring the drift in the four gated observables between the two finest levels tests whether the pinned trajectories are cadence-converged. Convergence band is &lt;= 10%. HONEST two-sided result — the three TIME-INTEGRATED gated observables converge tightly, but the INSTANTANEOUS local-footprint glucose does NOT (it is the one pinned trajectory that moves under refinement, flagged on F-02 below).</div>
       
@@ -2365,6 +2389,8 @@ pass_if: {"kind": "rigor_check", "op": "\u003c", "provenance": "MEASURED drift b
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field-chemotaxis</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="chemotaxis-moves-cell-up-gradient-and-helps" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The chemotaxis variant closes the sense → act loop — the cell moves DIRECTED up the sensed glucose gradient (+x) while the non-motile flagship control barely drifts on the identical field, and by reaching the richer region it acquires more glucose and grows more. Measured head-to-head over 20 ticks — up-gradient displacement (chemo vs control), sensed local glucose, net glucose acquired, biomass, and CPM volume.</div>
       
@@ -2405,6 +2431,8 @@ cites:   ["beer2024deriving"]</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>single-cell-in-a-field</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="chemotaxis-off-is-byte-identical-to-flagship" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">Byte-identical no-op control — chemotaxis_strength 0.0 (the flagship default) leaves the flagship trajectory unchanged. With the force off, CpmCellField never calls set_external_potential, so the world&#39;s external potential stays all-zero and a run with the flag EXPLICITLY 0.0 is identical, to the bit, to a run with the flag ABSENT. This proves the chemotaxis term is a pure add-on that does not perturb the existing flagship.</div>
       
@@ -2423,6 +2451,28 @@ pass_if: {"kind": "regression_pin", "op": "approx_equal", "provenance": "MEASURE
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -3033,7 +3083,7 @@ evidence, and the O2-axis collapse is the load-bearing limitation. <span class="
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "f5119675aee4594a0ca34474741bf61a31e25266", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/f5119675aee4594a0ca34474741bf61a31e25266", "branch": "main", "lockfile": "uv.lock@edef60710a8e", "generated_at": "2026-12-11 05:22 UTC"} };</script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/meta-modelers-guide", basePath: "/meta-modelers-guide/workbench", inputsDownloadBase: "https://github.com/vivarium-collective/meta-modelers-guide/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/meta-modelers-guide", "repo_url": "https://github.com/vivarium-collective/meta-modelers-guide", "commit": "c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "commit_url": "https://github.com/vivarium-collective/meta-modelers-guide/commit/c96a6e604aa39c04ee5ccbbc54048f0e8f6e53d7", "branch": "main", "lockfile": "uv.lock@f8b54496d9e2", "generated_at": "2026-12-13 03:44 UTC"} };</script>
 <script src="/meta-modelers-guide/workbench/assets/data-source.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/backend-features.js"></script>
 <script src="/meta-modelers-guide/workbench/assets/rerun-link.js"></script>
